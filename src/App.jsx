@@ -1,3 +1,5 @@
+<p>Inventaris pribadi — versi main terverifikasi</p>
+
 import { useState, useEffect } from "react";
 import "./App.css";
 import ItemForm from "./components/ItemForm";
