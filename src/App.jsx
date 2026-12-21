@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 import ItemForm from "./components/ItemForm";
+import ItemList from "./components/ItemList";
 
 function App() {
   const [items, setItems] = useState(() => {
@@ -18,6 +19,7 @@ function App() {
           },
         ];
   });
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     localStorage.setItem("inventaris-pribadi-items", JSON.stringify(items));
@@ -25,6 +27,18 @@ function App() {
 
   const handleAddItem = (newItem) => {
     setItems([...items, newItem]);
+  };
+
+  const handleToggleItem = (id) => {
+    setItems(
+      items.map((item) =>
+        item.id === id ? { ...item, checked: !item.checked } : item,
+      ),
+    );
+  };
+
+  const handleDeleteItem = (id) => {
+    setItems(items.filter((item) => item.id !== id));
   };
 
   return (
@@ -37,7 +51,24 @@ function App() {
         <h2>Tambah Barang</h2>
         <ItemForm onAddItem={handleAddItem} />
       </section>
-      <p className="meta-text">Total jenis barang tersimpan: {items.length}</p>
+      <section className="kartu">
+        <h2>Daftar Barang</h2>
+        <div className="baris" style={{ marginBottom: "12px" }}>
+          <input
+            className="input"
+            type="text"
+            placeholder="Cari nama barang..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+        </div>
+        <ItemList
+          items={items}
+          searchQuery={searchQuery}
+          onToggleItem={handleToggleItem}
+          onDeleteItem={handleDeleteItem}
+        />
+      </section>
     </div>
   );
 }
