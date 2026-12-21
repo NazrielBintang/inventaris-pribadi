@@ -1,5 +1,3 @@
-<p>Inventaris pribadi — versi main terverifikasi</p>
-
 import { useState, useEffect } from "react";
 import "./App.css";
 import ItemForm from "./components/ItemForm";
@@ -43,12 +41,35 @@ function App() {
     setItems(items.filter((item) => item.id !== id));
   };
 
+  const totalJenis = items.length;
+  const totalUnit = items.reduce(
+    (acc, item) => acc + Number(item.quantity || 0),
+    0,
+  );
+  const perluCek = items.filter((item) => item.condition !== "Baik").length;
+
   return (
     <div className="wadah">
       <header className="header-app">
         <h1>Inventaris Pribadi</h1>
-        <p>Catatan barang pribadi dengan penyimpanan lokal & alur PR</p>
+        <p>Ringkasan stok & manajemen barang — cabang fitur</p>
       </header>
+
+      <section className="ringkasan">
+        <div className="stat-box">
+          <div className="stat-label">Total Jenis Barang</div>
+          <div className="stat-value">{totalJenis}</div>
+        </div>
+        <div className="stat-box">
+          <div className="stat-label">Total Unit</div>
+          <div className="stat-value">{totalUnit}</div>
+        </div>
+        <div className="stat-box">
+          <div className="stat-label">Perlu Cek / Rusak</div>
+          <div className="stat-value">{perluCek}</div>
+        </div>
+      </section>
+
       <section className="kartu">
         <h2>Tambah Barang</h2>
         <ItemForm onAddItem={handleAddItem} />
